@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bordei Lucian</title>
+
+<!-- honestly am folosit font awesome fiindca e rapid pentru iconite -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+    margin:0;
+    background:#f5f2ec;
+    font-family:Arial, sans-serif;
+    color:#2d2d2d;
+    overflow-x:hidden; /* just in case */
+}
+
+header{
+    width:100%;
+    height:65px;
+    background:#162131;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo{
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+    font-weight:bold;
+    position:absolute;
+    left:35px;
+    top:18px;
+}
+
+.logo span{
+    color:#e55b1f;
+}
+
+.menu{
+    float:right;
+    margin-right:35px;
+    margin-top:23px;
+}
+
+/* maybe later fac dropdown pe mobil */
+.menu a{
+    color:#d6d6d6;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+    transition:0.2s;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+.hero{
+    width:100%;
+    height:100vh;
+    background-image:url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.dark{
+    width:100%;
+    height:100%;
+    background:rgba(10,15,25,0.62);
+}
+
+.heroText{
+    text-align:center;
+    color:white;
+    padding-top:230px;
+}
+
+.heroText h1{
+    font-size:72px;
+    margin-bottom:12px;
+    letter-spacing:1px;
+}
+
+.heroText p{
+    font-size:18px;
+    color:#ededed;
+}
+
+.heroBtn{
+    display:inline-block;
+    margin-top:25px;
+    background:#e55b1f;
+    color:white;
+    text-decoration:none;
+    padding:13px 30px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+.heroBtn:hover{
+    background:#c94b17;
+    transform:translateY(-2px);
+}
+
+section{
+    padding:80px 55px;
+}
+
+.title{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.small{
+    color:#e55b1f;
+    font-size:13px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.about{
+    background:white;
+}
+
+.aboutWrap{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.aboutWrap img{
+    width:380px;
+    border-radius:10px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+}
+
+.aboutText p{
+    line-height:1.8;
+    color:#555;
+    font-size:15px;
+}
+
+/* sectiune servicii */
+.services{
+    background:#ece8e1;
+    text-align:center;
+}
+
+.cardWrap{
+    margin-top:35px;
+}
+
+.card{
+    width:22%;
+    background:white;
+    display:inline-block;
+    margin:10px;
+    padding:30px 20px;
+    border-radius:8px;
+    vertical-align:top;
+    transition:0.25s;
+}
+
+/* efect simplu */
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card i{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.blue{
+    color:#4692da;
+}
+
+.green{
+    color:#2ca95d;
+}
+
+.orange{
+    color:#e55b1f;
+}
+
+.purple{
+    color:#8748b8;
+}
+
+.work{
+    background:white;
+    text-align:center;
+}
+
+.photos{
+    margin-top:30px;
+}
+
+/* am lasat width pe procente ca sa fie mai simplu */
+.photos img{
+    width:31%;
+    margin:8px;
+    border-radius:8px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.photos img:hover{
+    transform:scale(1.02);
+    opacity:0.92;
+}
+
+.contact{
+    background:#ece8e1;
+}
+
+.contactWrap{
+    display:flex;
+    gap:60px;
+}
+
+.left{
+    width:60%;
+}
+
+.left input{
+    width:100%;
+    padding:13px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #cfcfcf;
+    border-radius:5px;
+    outline:none;
+}
+
+/* posibil schimb culoarea borderului mai tarziu */
+.left textarea{
+    width:100%;
+    height:120px;
+    padding:13px;
+    border:1px solid #cfcfcf;
+    border-radius:5px;
+    resize:none;
+}
+
+.left input:focus,
+.left textarea:focus{
+    border-color:#e55b1f;
+}
+
+.sendBtn{
+    margin-top:15px;
+    background:#e55b1f;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.sendBtn:hover{
+    background:#c84b18;
+}
+
+.right{
+    padding-top:70px;
+}
+
+.right p{
+    color:#666;
+    margin-bottom:14px;
+    font-size:15px;
+}
+
+.right i{
+    color:#e55b1f;
+    margin-right:8px;
+}
+
+footer{
+    background:#162131;
+    color:#c9c9c9;
+    padding:25px 40px;
+}
+
+.footerWrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.social i{
+    color:white;
+    margin-left:14px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.social i:hover{
+    color:#e55b1f;
+}
+
+.topBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#e55b1f;
+    color:white;
+    cursor:pointer;
+    display:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* responsive mai rapid facut */
+@media screen and (max-width:900px){
+
+    .aboutWrap{
+        display:block;
+    }
+
+    .aboutWrap img{
+        width:100%;
+        margin-bottom:25px;
+    }
+
+    .card{
+        width:90%;
+    }
+
+    .photos img{
+        width:100%;
+        margin-left:0;
+    }
+
+    .contactWrap{
+        display:block;
+    }
+
+    .left{
+        width:100%;
+    }
+
+    .heroText h1{
+        font-size:42px;
+    }
+
+    .menu{
+        display:none; /* temporary, poate fac hamburger */
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<a href="#" class="logo">
+    Bordei <span>Lucian</span>
+</a>
+
+<div class="menu">
+    <a href="#home">Acasă</a>
+    <a href="#about">Despre</a>
+    <a href="#services">Servicii</a>
+    <a href="#work">Portofoliu</a>
+    <a href="#contact">Contact</a>
+</div>
+
+</header>
+
+<div class="hero" id="home">
+
+<div class="dark">
+
+<div class="heroText">
+
+<h1>Bine ai venit</h1>
+
+<p>Creăm experiențe digitale moderne și curate.</p>
+
+<a href="#about" class="heroBtn">Descoperă</a>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="about" id="about">
+
+<p class="small">CINE SUNT EU</p>
+
+<h2 class="title">Despre mine</h2>
+
+<div class="aboutWrap">
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" alt="workspace">
+
+<div class="aboutText">
+
+<p>
+Sunt pasionat de design web și îmi place să construiesc site-uri curate și moderne.
+Lucrez atât pentru telefon cât și pentru calculator și încerc să învăț mereu lucruri noi.
+</p>
+
+<p>
+În ultima perioadă am început să experimentez și cu animații simple în pagini web.
+Nu sunt expert încă, dar merge bine până acum :)
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="services" id="services">
+
+<p class="small">CE POT SĂ OFER</p>
+
+<h2 class="title">Serviciile mele</h2>
+
+<div class="cardWrap">
+
+<div class="card">
+    <i class="fa-solid fa-display blue"></i>
+    <h3>Web Design</h3>
+    <p>Design simplu, modern și ușor de folosit.</p>
+</div>
+
+<div class="card">
+    <i class="fa-solid fa-gear green"></i>
+    <h3>Dezvoltare</h3>
+    <p>Site-uri rapide și responsive pentru orice dispozitiv.</p>
+</div>
+
+<div class="card">
+    <i class="fa-solid fa-rocket orange"></i>
+    <h3>SEO</h3>
+    <p>Optimizare pentru o vizibilitate mai bună în Google.</p>
+</div>
+
+<div class="card">
+    <i class="fa-solid fa-palette purple"></i>
+    <h3>Branding</h3>
+    <p>Identitate vizuală modernă și curată.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="work" id="work">
+
+<p class="small">LUCRĂRILE MELE</p>
+
+<h2 class="title">Portofoliu</h2>
+
+<div class="photos">
+
+<img src="https://images.unsplash.com/photo-1610647929723-a8922852cd44?w=600&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1612825173281-9a193378527e?w=600&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=600&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="">
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<div class="contactWrap">
+
+<div class="left">
+
+<p class="small">SCRIE-MI</p>
+
+<h2 class="title">Contact</h2>
+
+<input type="text" id="nume" placeholder="Numele tău">
+
+<input type="email" id="mail" placeholder="Email">
+
+<textarea id="mesaj" placeholder="Mesaj"></textarea>
+
+<button class="sendBtn" onclick="trimiteMesaj()">Trimite</button>
+
+</div>
+
+<div class="right">
+
+<p><i class="fa-solid fa-envelope"></i> lucianinfo09@gmail.com</p>
+
+<p><i class="fa-solid fa-phone"></i> +373 79430714</p>
+
+<p><i class="fa-solid fa-location-dot"></i> Chișinău, Moldova</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footerWrap">
+
+<p>© 2026 Bordei Lucian</p>
+
+<div class="social">
+
+<i class="fa-brands fa-facebook-f"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-github"></i>
+
+</div>
+
+</div>
+
+</footer>
+
+<button class="topBtn" id="sus">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+
+// buton scroll top
+let butonSus = document.getElementById("sus");
+
+window.onscroll = function(){
+
+    // sincer merge si asa
+    if(window.scrollY > 300){
+        butonSus.style.display = "block";
+    }else{
+        butonSus.style.display = "none";
+    }
+
+}
+
+butonSus.onclick = function(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+// functie simpla pentru formular
+function trimiteMesaj(){
+
+    let nume = document.getElementById("nume").value;
+    let email = document.getElementById("mail").value;
+    let mesajText = document.getElementById("mesaj").value;
+
+    // validare foarte basic momentan
+    if(nume == "" || email == "" || mesajText == ""){
+        alert("Completează toate câmpurile.");
+        return;
+    }
+
+    // verificare email
+    if(email.indexOf("@") == -1){
+        alert("Email invalid");
+        return;
+    }
+
+    alert("Mesaj trimis cu succes!");
+
+    // reset inputuri
+    document.getElementById("nume").value = "";
+    document.getElementById("mail").value = "";
+    document.getElementById("mesaj").value = "";
+
+    // console log lasat pentru debug
+    console.log("formular trimis");
+
+}
+
+/*
+am vrut initial sa fac salvare in localStorage
+dar momentan nu prea e nevoie
+
+localStorage.setItem("lastUser", nume);
+*/
+
+</script>
+
+</body>
+</html>
